@@ -1,0 +1,17 @@
+fastapi==0.115.14
+uvicorn[standard]==0.35.0
+pydantic[email]==2.11.7
+httpx==0.28.1
+redis==5.2.1
+pypdf==5.9.0
+python-dotenv==1.1.1
+
+# DB & 인증 (새로 추가)
+sqlalchemy>=2.0
+aiosqlite>=0.19
+passlib[bcrypt]>=1.7.4
+python-jose[cryptography]>=3.3
+
+# 운영 PostgreSQL 전환 시 주석 해제
+# asyncpg>=0.29
+

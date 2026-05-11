@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>삼시세끼</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* ═══════════════════════════════════════════
+     TOSS-STYLE DESIGN SYSTEM — 삼시세끼
+     ═══════════════════════════════════════════ */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  ::-webkit-scrollbar { display: none; }
+
+  :root {
+    --bg: #F5F5F8;
+    --card: #FFFFFF;
+    --card-hover: #F8F8FA;
+    --border: #EBECEF;
+    --border-focus: #D1D3D8;
+    --text-primary: #191919;
+    --text-secondary: #7B7B7B;
+    --text-tertiary: #B1B1B1;
+    --text-point: #616161;
+    --accent: #2D6A4F;
+    --accent-bg: #E8F5E9;
+    --accent2: #F05A24;
+    --accent2-bg: #FFF2ED;
+    --blue: #3182F6;
+    --blue-bg: #EBF4FF;
+    --warn: #E88A1A;
+    --warn-bg: #FFF5E6;
+    --danger: #DE2C2C;
+    --success: #2D6A4F;
+    /* Toss-like green palette */
+    --green-50: #ECFDF5;
+    --green-100: #D1FAE5;
+    --green-400: #2D6A4F;
+    --green-500: #1B4332;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 1px 4px rgba(0,0,0,0.04), 0 2px 8px rgba(0,0,0,0.04);
+    --shadow-hover: 0 4px 16px rgba(0,0,0,0.06);
+    --safe-bottom: env(safe-area-inset-bottom, 16px);
+  }
+
+  body {
+    font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ── TOP SAFE AREA ── */
+  .safe-top {
+    background: var(--card);
+    padding-top: env(safe-area-inset-top, 0);
+  }
+
+  /* ── HEADER — TOSS STYLE ── */
+  .header {
+    background: var(--card);
+    padding: 14px 20px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+  }
+  .header-left {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .header-title {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--text-primary);
+    line-height: 1.3;
+  }
+  .header-sub {
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 400;
+  }
+  .header-title .accent-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: var(--accent);
+    border-radius: 50%;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .icon-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: none;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.15s;
+    font-size: 18px;
+    color: var(--text-secondary);
+  }
+  .icon-btn:active { background: var(--border); }
+
+  /* ── TOSS PILL TABS ── */
+  .tabs-wrap {
+    background: var(--card);
+    padding: 12px 20px 0;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+  }
+  .tabs {
+    display: flex;
+    gap: 4px;
+    padding-bottom: 10px;
+  }
+  .tab {
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 20px;
+    border: none;
+    background: var(--bg);
+    color: var(--text-secondary);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+    flex-shrink: 0;
+    line-height: 1.4;
+  }
+  .tab.active {
+    background: var(--text-primary);
+    color: #fff;
+    font-weight: 600;
+  }
+  .tab:active:not(.active) {
+    background: var(--border);
+  }
+
+  /* ── CONTENT ── */
+  .content {
+    padding: 16px 16px calc(var(--safe-bottom) + 80px);
+    max-width: 500px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* ── SECTION ── */
+  .section-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    padding: 4px 4px 2px;
+  }
+  .section-label .more {
+    float: right;
+    color: var(--text-tertiary);
+    font-weight: 400;
+    cursor: pointer;
+  }
+
+  /* ── TOSS CARD ── */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .card-pad {
+    padding: 16px;
+  }
+
+  /* ── NUTRIENT SUMMARY — TOSS INSIGHT CARD ── */
+  .nutri-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .nutri-summary > div {
+    background: var(--card);
+    padding: 18px 12px 16px;
+    text-align: center;
+  }
+  .nutri-summary .label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-weight: 400;
+    margin-bottom: 4px;
+  }
+  .nutri-summary .value {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    line-height: 1.2;
+    color: var(--text-primary);
+  }
+  .nutri-summary .unit {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-secondary);
+    margin-left: 1px;
+  }
+  .nutri-summary .bar-wrap {
+    margin-top: 8px;
+    height: 4px;
+    background: var(--bg);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .nutri-summary .bar {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.4s ease;
+  }
+  .bar-green { background: var(--accent); }
+  .bar-orange { background: var(--accent2); }
+  .bar-blue { background: var(--blue); }
+
+  /* ── MEAL ROW — TOSS LIST ── */
+  .meal-section {
+    display: flex;
+    flex-direction: column;
+  }
+  .meal-section-title {
+    font-size: 15px;
+    font-weight: 600;
+    padding: 4px 4px 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .meal-section-title .time {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-tertiary);
+    margin-left: auto;
+  }
+  .meal-section-title .time .live-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: var(--danger);
+    border-radius: 50%;
+    margin-right: 4px;
+    animation: pulse 1.5s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .meal-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 14px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background 0.12s;
+    border-bottom: 1px solid var(--border);
+  }
+  .meal-item:last-child { border-bottom: none; }
+  .meal-item:active { background: var(--card-hover); }
+
+  .meal-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .meal-icon.meal { background: var(--accent-bg); }
+  .meal-icon.snack { background: var(--accent2-bg); }
+  .meal-icon.water { background: var(--blue-bg); }
+
+  .meal-info {
+    flex: 1;
+    min-width: 0;
+  }
+  .meal-info .name {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-primary);
+    line-height: 1.3;
+  }
+  .meal-info .desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .meal-info .desc .tag {
+    font-size: 10px;
+    padding: 1px 7px;
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--text-point);
+    font-weight: 500;
+    letter-spacing: -0.2px;
+  }
+  .meal-cal {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .meal-cal small {
+    font-weight: 400;
+    font-size: 12px;
+    color: var(--text-tertiary);
+  }
+
+  /* ── RECOMMENDED SECTION ── */
+  .rec-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .rec-item {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 14px 14px 16px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .rec-item:active {
+    transform: scale(0.97);
+    box-shadow: var(--shadow-hover);
+  }
+  .rec-item .emoji {
+    font-size: 28px;
+    margin-bottom: 6px;
+  }
+  .rec-item .rname {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 2px;
+  }
+  .rec-item .rdesc {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.4;
+  }
+  .rec-item .rcal {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent);
+    margin-top: 6px;
+  }
+
+  /* ── WATER TRACKER ── */
+  .water-tracker {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 0;
+  }
+  .water-tracker .drop-group {
+    display: flex;
+    gap: 4px;
+    flex: 1;
+  }
+  .water-tracker .drop {
+    width: 28px;
+    height: 32px;
+    border-radius: 0 0 14px 14px;
+    background: var(--border);
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .water-tracker .drop.filled {
+    background: var(--blue);
+  }
+  .water-tracker .drop-count {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    flex-shrink: 0;
+  }
+  .water-tracker .drop-count small {
+    font-weight: 400;
+    font-size: 12px;
+    color: var(--text-tertiary);
+  }
+
+  /* ── BOTTOM NAV — TOSS STYLE ── */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--card);
+    border-top: 1px solid var(--border);
+    display: flex;
+    padding: 6px 0 calc(6px + var(--safe-bottom));
+    z-index: 200;
+  }
+  .nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 6px 0;
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: var(--text-tertiary);
+    font-size: 10px;
+    font-weight: 400;
+    transition: color 0.15s;
+  }
+  .nav-item .nav-icon {
+    font-size: 22px;
+    line-height: 1;
+  }
+  .nav-item.active {
+    color: var(--accent);
+  }
+  .nav-item.active .nav-icon { color: var(--accent); }
+
+  /* ── INSIGHT ROW ── */
+  .insight {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+  }
+  .insight-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .insight-text {
+    flex: 1;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .insight-text strong {
+    font-weight: 600;
+  }
+  .insight-arrow {
+    color: var(--text-tertiary);
+    font-size: 16px;
+  }
+
+  /* ── ADD BUTTON (FAB style) ── */
+  .fab {
+    position: fixed;
+    bottom: calc(80px + var(--safe-bottom));
+    right: 20px;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    font-size: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(45, 106, 79, 0.3);
+    transition: all 0.2s;
+    z-index: 150;
+  }
+  .fab:active {
+    transform: scale(0.92);
+    box-shadow: 0 2px 8px rgba(45, 106, 79, 0.2);
+  }
+
+  /* ── TOGGLE ── */
+  .row-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+  }
+  .row-toggle .label {
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .toggle {
+    width: 44px;
+    height: 26px;
+    border-radius: 13px;
+    border: none;
+    background: var(--border);
+    cursor: pointer;
+    position: relative;
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+  .toggle.on {
+    background: var(--accent);
+  }
+  .toggle::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform 0.2s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  }
+  .toggle.on::after {
+    transform: translateX(18px);
+  }
+
+  /* ── EMPTY STATE ── */
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-tertiary);
+  }
+  .empty-state .empty-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+    opacity: 0.6;
+  }
+  .empty-state .empty-text {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (min-width: 500px) {
+    .content { padding: 16px 20px calc(var(--safe-bottom) + 80px); }
+  }
+  @media (max-width: 374px) {
+    .nutri-summary .value { font-size: 18px; }
+    .rec-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .content > * {
+    animation: fadeUp 0.3s ease both;
+  }
+  .content > *:nth-child(1) { animation-delay: 0.02s; }
+  .content > *:nth-child(2) { animation-delay: 0.06s; }
+  .content > *:nth-child(3) { animation-delay: 0.10s; }
+  .content > *:nth-child(4) { animation-delay: 0.14s; }
+  .content > *:nth-child(5) { animation-delay: 0.18s; }
+
+  /* ── CHEAT SHEET ── */
+  .cheat-note {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    text-align: center;
+    padding: 12px 0 4px;
+    letter-spacing: -0.2px;
+  }
+  .cheat-note a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+
+<div class="safe-top"></div>
+
+<!-- ═══ HEADER ═══ -->
+<header class="header">
+  <div class="header-left">
+    <div class="header-title">
+      삼시세끼
+      <span class="accent-dot"></span>
+    </div>
+    <div class="header-sub">오늘은 어떤 음식을 드셨나요?</div>
+  </div>
+  <div class="header-right">
+    <button class="icon-btn">🔔</button>
+    <button class="icon-btn">👤</button>
+  </div>
+</header>
+
+<!-- ═══ TABS ═══ -->
+<div class="tabs-wrap">
+  <div class="tabs">
+    <button class="tab active">오늘</button>
+    <button class="tab">주간</button>
+    <button class="tab">월간</button>
+    <button class="tab">목표 설정</button>
+    <button class="tab">분석</button>
+  </div>
+</div>
+
+<!-- ═══ CONTENT ═══ -->
+<div class="content">
+
+  <!-- ── 영양소 요약 ── -->
+  <div class="card">
+    <div class="nutri-summary">
+      <div>
+        <div class="label">칼로리</div>
+        <div class="value">1,247<span class="unit">kcal</span></div>
+        <div class="bar-wrap"><div class="bar bar-green" style="width:62%"></div></div>
+        <div style="font-size:11px;color:var(--text-tertiary);margin-top:6px;">목표 2,000</div>
+      </div>
+      <div>
+        <div class="label">탄수화물</div>
+        <div class="value">148<span class="unit">g</span></div>
+        <div class="bar-wrap"><div class="bar bar-orange" style="width:58%"></div></div>
+        <div style="font-size:11px;color:var(--text-tertiary);margin-top:6px;">목표 255g</div>
+      </div>
+      <div>
+        <div class="label">단백질</div>
+        <div class="value">68<span class="unit">g</span></div>
+        <div class="bar-wrap"><div class="bar bar-blue" style="width:72%"></div></div>
+        <div style="font-size:11px;color:var(--text-tertiary);margin-top:6px;">목표 95g</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 인사이트 ── -->
+  <div class="card">
+    <div class="insight">
+      <div class="insight-icon" style="background:var(--green-50);">💡</div>
+      <div class="insight-text">
+        <strong>단백질</strong>이 목표 대비 <strong>72%</strong>로 좋습니다.<br>
+        저녁에 닭가슴살이나 두부를 추가해보세요.
+      </div>
+      <span class="insight-arrow">›</span>
+    </div>
+  </div>
+
+  <!-- ── 식사 기록 ── -->
+  <div>
+    <div class="section-label">오늘의 식사 기록 <span class="more">전체보기 ›</span></div>
+  </div>
+
+  <!-- 아침 -->
+  <div class="card meal-section">
+    <div class="card-pad" style="padding-bottom:0;">
+      <div class="meal-section-title">
+        🌅 아침
+        <span class="time">08:30</span>
+      </div>
+    </div>
+    <div class="meal-item">
+      <div class="meal-icon meal">🥣</div>
+      <div class="meal-info">
+        <div class="name">오트밀 + 바나나 + 아몬드</div>
+        <div class="desc">
+          320kcal · 귀리 50g, 바나나 1개, 아몬드 10알
+          <span class="tag">간편식</span>
+        </div>
+      </div>
+      <div class="meal-cal">320 <small>kcal</small></div>
+    </div>
+    <div class="meal-item">
+      <div class="meal-icon meal">🥛</div>
+      <div class="meal-info">
+        <div class="name">그릭 요거트 + 그래놀라</div>
+        <div class="desc">
+          180kcal · 플레인 요거트 150g, 그래놀라 20g
+        </div>
+      </div>
+      <div class="meal-cal">180 <small>kcal</small></div>
+    </div>
+  </div>
+
+  <!-- 점심 -->
+  <div class="card meal-section">
+    <div class="card-pad" style="padding-bottom:0;">
+      <div class="meal-section-title">
+        ☀️ 점심
+        <span class="time">12:15</span>
+      </div>
+    </div>
+    <div class="meal-item">
+      <div class="meal-icon meal">🍚</div>
+      <div class="meal-info">
+        <div class="name">현미밥 + 된장찌개 + 계란말이</div>
+        <div class="desc">
+          520kcal · 탄수 72g · 단백질 28g · 지방 14g
+          <span class="tag">국내산</span>
+          <span class="tag">저염</span>
+        </div>
+      </div>
+      <div class="meal-cal">520 <small>kcal</small></div>
+    </div>
+    <div class="meal-item">
+      <div class="meal-icon meal">🥗</div>
+      <div class="meal-info">
+        <div class="name">겉절이 (무생채)</div>
+        <div class="desc">35kcal · 식이섬유 3g</div>
+      </div>
+      <div class="meal-cal">35 <small>kcal</small></div>
+    </div>
+  </div>
+
+  <!-- 간식 -->
+  <div class="card meal-section">
+    <div class="card-pad" style="padding-bottom:0;">
+      <div class="meal-section-title">
+        🍪 간식
+        <span class="time">15:30</span>
+      </div>
+    </div>
+    <div class="meal-item">
+      <div class="meal-icon snack">☕</div>
+      <div class="meal-info">
+        <div class="name">아메리카노 + 호두과자 2개</div>
+        <div class="desc">
+          132kcal · 카페인 150mg
+          <span class="tag">주의</span>
+        </div>
+      </div>
+      <div class="meal-cal">132 <small>kcal</small></div>
+    </div>
+  </div>
+
+  <!-- ── 물 섭취 ── -->
+  <div>
+    <div class="section-label">수분 섭취</div>
+  </div>
+  <div class="card card-pad">
+    <div class="water-tracker">
+      <div style="font-size:24px;">💧</div>
+      <div class="drop-group">
+        <div class="drop filled"></div>
+        <div class="drop filled"></div>
+        <div class="drop filled"></div>
+        <div class="drop filled"></div>
+        <div class="drop filled"></div>
+        <div class="drop"></div>
+        <div class="drop"></div>
+        <div class="drop"></div>
+      </div>
+      <div class="drop-count">5<span class="drop-count" style="font-size:12px;font-weight:400;color:var(--text-tertiary);">/8잔</span></div>
+    </div>
+  </div>
+
+  <!-- ── AI 추천 메뉴 ── -->
+  <div>
+    <div class="section-label">AI 추천 메뉴 <span class="more">더보기 ›</span></div>
+  </div>
+  <div class="rec-grid">
+    <div class="rec-item">
+      <div class="emoji">🥑</div>
+      <div class="rname">아보카도 샐러드</div>
+      <div class="rdesc">단백질 보충 · 식이섬유 풍부</div>
+      <div class="rcal">~280kcal</div>
+    </div>
+    <div class="rec-item">
+      <div class="emoji">🐟</div>
+      <div class="rname">연근조림</div>
+      <div class="rdesc">철분 · 식이섬유 · 칼슘</div>
+      <div class="rcal">~95kcal</div>
+    </div>
+    <div class="rec-item">
+      <div class="emoji">🥦</div>
+      <div class="rname">두부 스테이크</div>
+      <div class="rdesc">고단백 · 저지방 식사</div>
+      <div class="rcal">~200kcal</div>
+    </div>
+    <div class="rec-item">
+      <div class="emoji">🍵</div>
+      <div class="rname">우엉차</div>
+      <div class="rdesc">수분 보충 · 항산화</div>
+      <div class="rcal">0kcal</div>
+    </div>
+  </div>
+
+  <!-- ── 설정 ── -->
+  <div class="card">
+    <div class="row-toggle">
+      <span class="label">✅ 식사 알림</span>
+      <button class="toggle on"></button>
+    </div>
+    <div class="row-toggle" style="border-top:1px solid var(--border);">
+      <span class="label">💧 물 알림 (2시간 간격)</span>
+      <button class="toggle on"></button>
+    </div>
+  </div>
+
+  <!-- ── 푸터 링크 ── -->
+  <div class="cheat-note">
+    매일 기록하고 건강을 관리하세요<br>
+    <a href="#">영양소 가이드</a> · <a href="#">식단 템플릿</a> · <a href="#">문의하기</a>
+  </div>
+</div>
+
+<!-- ═══ FAB ═══ -->
+<button class="fab">✚</button>
+
+<!-- ═══ BOTTOM NAV ═══ -->
+<nav class="bottom-nav">
+  <button class="nav-item active">
+    <span class="nav-icon">🏠</span>
+    홈
+  </button>
+  <button class="nav-item">
+    <span class="nav-icon">📊</span>
+    기록
+  </button>
+  <button class="nav-item">
+    <span class="nav-icon">🍽️</span>
+    식단
+  </button>
+  <button class="nav-item">
+    <span class="nav-icon">🏆</span>
+    목표
+  </button>
+  <button class="nav-item">
+    <span class="nav-icon">⚙️</span>
+    설정
+  </button>
+</nav>
+
+<script>
+  // ── Tab interaction ──
+  document.querySelectorAll('.tab').forEach(t => {
+    t.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+    });
+  });
+
+  // ── Toggle interaction ──
+  document.querySelectorAll('.toggle').forEach(t => {
+    t.addEventListener('click', () => {
+      t.classList.toggle('on');
+    });
+  });
+
+  // ── Nav interaction ──
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', () => {
+      document.querySelectorAll('.nav-item').forEach(x => x.classList.remove('active'));
+      item.classList.add('active');
+    });
+  });
+
+  // ── FAB click ──
+  document.querySelector('.fab')?.addEventListener('click', () => {
+    alert('🍽️ 새로운 식사 기록하기\n\n텍스트/사진으로 음식을 입력해주세요.');
+  });
+
+  // ── Meal item click ──
+  document.querySelectorAll('.meal-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const name = item.querySelector('.name')?.textContent || '음식';
+      alert(`📝 "${name.trim()}"\n수정/삭제/상세 보기`);
+    });
+  });
+
+  // ── Rec item click ──
+  document.querySelectorAll('.rec-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const name = item.querySelector('.rname')?.textContent || '추천 메뉴';
+      alert(`🍳 "${name.trim()}" 레시피와 영양정보를 보여드릴까요?`);
+    });
+  });
+
+  // ── Water drop click ──
+  document.querySelectorAll('.drop').forEach(drop => {
+    drop.addEventListener('click', () => {
+      drop.classList.toggle('filled');
+      const filled = document.querySelectorAll('.drop.filled').length;
+      const countEl = document.querySelector('.drop-count');
+      if (countEl) countEl.innerHTML = `${filled}<span style="font-size:12px;font-weight:400;color:var(--text-tertiary);">/8잔</span>`;
+    });
+  });
+
+  // ── Insight click ──
+  document.querySelector('.insight')?.addEventListener('click', () => {
+    alert('📊 상세 영양소 분석 페이지로 이동합니다.');
+  });
+
+  // ── Section "more" click ──
+  document.querySelectorAll('.section-label .more').forEach(el => {
+    el.addEventListener('click', () => {
+      alert('📋 전체 목록을 확인합니다.');
+    });
+  });
+</script>
+</body>
+</html>
